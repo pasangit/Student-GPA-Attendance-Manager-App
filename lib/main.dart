@@ -4,11 +4,21 @@ import 'home_page.dart';
 import 'add_subject_page.dart';
 import 'subject.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 List<Subject> subjects = [];
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://paaukxvjwmfnbndjbpfh.supabase.co',
+    anonKey: 'sb_publishable_pCB4EGoGmZlHFE6asYmwrg_XgegrsuV',
+  );
+
   runApp(const GPAApp());
 }
+
 
 class GPAApp extends StatelessWidget {
   const GPAApp({super.key});
