@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 String studentName = '';
 String regNumber = '';
@@ -16,6 +17,22 @@ class _StudentPageState extends State<StudentPage> {
   final nameCtrl = TextEditingController();
   final regCtrl = TextEditingController();
 
+  Future<void> saveData() async {
+  try {
+    if (nameCtrl.text.isEmpty || regCtrl.text.isEmpty) return;
+
+    await Supabase.instance.client.from('userdata').insert({
+      'name': nameCtrl.text,
+      'regno': regCtrl.text,
+    });
+
+    print("Data inserted successfully");
+
+  } catch (e) {
+    print("ERROR: $e");
+  }
+}
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,8 +46,9 @@ class _StudentPageState extends State<StudentPage> {
         padding: const EdgeInsets.all(20),
         child: Card(
           elevation: 6,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -41,7 +59,8 @@ class _StudentPageState extends State<StudentPage> {
                     labelText: 'Student Name',
                     prefixIcon: const Icon(Icons.person),
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -51,7 +70,8 @@ class _StudentPageState extends State<StudentPage> {
                     labelText: 'Registration Number',
                     prefixIcon: const Icon(Icons.badge),
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -64,7 +84,8 @@ class _StudentPageState extends State<StudentPage> {
                   decoration: InputDecoration(
                     labelText: 'Year',
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -78,7 +99,8 @@ class _StudentPageState extends State<StudentPage> {
                   decoration: InputDecoration(
                     labelText: 'Semester',
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 30),
@@ -87,19 +109,23 @@ class _StudentPageState extends State<StudentPage> {
                     backgroundColor: const Color(0xff2563EB),
                     minimumSize: const Size(double.infinity, 50),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                   icon: const Icon(Icons.arrow_forward),
                   label: const Text(
                     'Go to GPA Calculator',
                     style: TextStyle(fontSize: 18),
                   ),
-                  onPressed: () {
+                  onPressed: () async {
+                    await saveData();
+
                     studentName = nameCtrl.text;
                     regNumber = regCtrl.text;
+
                     Navigator.pushReplacementNamed(context, '/home');
                   },
-                )
+                ),
               ],
             ),
           ),
